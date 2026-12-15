@@ -1,0 +1,16 @@
+# go-fare-engine
+
+> Go 1.25+ library for checked money, scheduled taximeters, dual-route review, market pricing and VAT-inclusive settlement. Standard library only.
+
+Import fare "github.com/Appforge-Solution/go-fare-engine". Install the integration skill with `npx skills add Appforge-Solution/go-fare-engine`.
+
+## Integration
+
+- [Quickstart](https://github.com/Appforge-Solution/go-fare-engine/blob/main/README.md) and [runnable examples](https://github.com/Appforge-Solution/go-fare-engine/blob/main/example_test.go)
+- [Money](https://github.com/Appforge-Solution/go-fare-engine/blob/main/money.go) accepts FromMajor(19.95, EUR) and FromMajor(14900, HUF). Money.Amount is int64 minor units. Keep currencies consistent.
+- [Meter](https://github.com/Appforge-Solution/go-fare-engine/blob/main/taximeter.go) uses Trip in metres and seconds. Use CalculateIntervals for incremental readings. EvaluateMeterCap takes two Route estimates in kilometres and minutes and uses the maximum of each dimension.
+- [Market](https://github.com/Appforge-Solution/go-fare-engine/blob/main/market.go) applies local surge, a directional corridor, additional stops and tolls in order. Supply a location and non-zero pickup time for time windows.
+- [Settlement](https://github.com/Appforge-Solution/go-fare-engine/blob/main/settlement.go) accepts GrossFare excluding tolls. Supply Tolls and PromoDiscount separately. Rates are basis points. Check errors and Settlement.VerifyInvariants().
+- [Agent skill](https://github.com/Appforge-Solution/go-fare-engine/blob/main/skills/go-fare-engine/SKILL.md) and [security reporting](https://github.com/Appforge-Solution/go-fare-engine/blob/main/SECURITY.md)
+
+Maintained by [AppForge Solution Kft.](https://appforge.hu).
