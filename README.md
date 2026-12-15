@@ -1,5 +1,10 @@
 # go-fare-engine
 
+[![CI](https://github.com/Appforge-Solution/go-fare-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/go-fare-engine/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Appforge-Solution/go-fare-engine.svg)](https://pkg.go.dev/github.com/Appforge-Solution/go-fare-engine)
+[![Go 1.25+](https://img.shields.io/badge/Go-1.25%2B-00ADD8)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Calculate metered fares, price airport transfers, review unusually high meter readings and settle VAT-inclusive rides. The Go 1.25+ package uses only the standard library. It makes no network calls and reads no system clock. Pass in the trip, time, zones and pricing policy.
 
 ## Quickstart
@@ -159,6 +164,16 @@ RiderTotalCharge                                = GrossRideFare - RiderPromoDisc
 ```
 
 `VerifyInvariants` checks these identities, signs and currencies. Retain the original policy and trip inputs for recalculation. Treat shared maps and slices as read-only during calls. Route estimates from go-routing-resilience and zone IDs from go-geo-dispatch can be passed through application adapters without importing either library here.
+
+## Companion packages
+
+Other open-source mobility packages from AppForge:
+
+- [go-geo-dispatch](https://github.com/Appforge-Solution/go-geo-dispatch): Go dispatch engine with expanding-radius offer waves, per-unit leases and holding zones.
+- [go-routing-resilience](https://github.com/Appforge-Solution/go-routing-resilience): Go Valhalla/OSRM client with explicit fallback provenance, shadow comparisons and ETA calibration.
+- [route-progress-ts](https://github.com/Appforge-Solution/route-progress-ts): TypeScript live route progress: traveled/remaining split, GPS-noise-proof rerouting and heading smoothing.
+
+Need this built into a production system? See AppForge's [logistics and mobility software development](https://appforge.hu/en/software-development-logistics/).
 
 ## Development
 

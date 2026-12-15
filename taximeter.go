@@ -25,7 +25,11 @@ type Tariff struct {
 type ZoneMode uint8
 
 const (
+	// Additive keeps the tariff base fare and adds the rule amount as a
+	// separate zone surcharge line.
 	Additive ZoneMode = iota
+	// SwapBase replaces the tariff base fare with the rule amount and leaves
+	// the zone surcharge at zero.
 	SwapBase
 )
 
@@ -210,8 +214,12 @@ type CapOptions struct {
 type MeterStatus string
 
 const (
-	StatusOK      MeterStatus = "ok"
+	// StatusOK means the reading is at or below the honest reference bound.
+	StatusOK MeterStatus = "ok"
+	// StatusWarning means the reading exceeds the honest bound but stays
+	// within the tolerated cap.
 	StatusWarning MeterStatus = "warning"
+	// StatusFlagged means the reading exceeds the tolerated cap and needs review.
 	StatusFlagged MeterStatus = "flagged"
 )
 

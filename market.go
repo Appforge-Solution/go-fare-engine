@@ -98,7 +98,10 @@ func (s SurgePolicy) factor(at time.Time, zone string) (*big.Rat, error) {
 type CorridorMode uint8
 
 const (
+	// Override replaces the computed journey price with the corridor fare.
 	Override CorridorMode = iota
+	// Cap limits the computed journey price to the corridor fare and never
+	// raises a cheaper quote.
 	Cap
 )
 

@@ -13,7 +13,9 @@ var ErrInvariant = errors.New("fare: settlement invariant failed")
 type CommissionBasis uint8
 
 const (
+	// CommissionOnNet applies the commission rate to the fare net of VAT.
 	CommissionOnNet CommissionBasis = iota
+	// CommissionOnGross applies the commission rate to the VAT-inclusive fare.
 	CommissionOnGross
 )
 

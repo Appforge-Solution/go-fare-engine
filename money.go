@@ -11,29 +11,51 @@ import (
 	"sync"
 )
 
+// Sentinel errors. Functions wrap them with context, so match with errors.Is.
 var (
+	// ErrCurrencyMismatch is returned when an operation combines amounts in
+	// different currencies. The engine never converts currencies implicitly.
 	ErrCurrencyMismatch = errors.New("fare: currency mismatch")
-	ErrInvalidCurrency  = errors.New("fare: invalid currency or exponent")
-	ErrOverflow         = errors.New("fare: minor units exceed int64")
-	ErrPrecision        = errors.New("fare: fractional minor units")
-	ErrInvalidInput     = errors.New("fare: invalid input")
+	// ErrInvalidCurrency is returned for a code that is not three uppercase
+	// letters, an unregistered currency, or a conflicting exponent.
+	ErrInvalidCurrency = errors.New("fare: invalid currency or exponent")
+	// ErrOverflow is returned when a result does not fit in int64 minor units.
+	ErrOverflow = errors.New("fare: minor units exceed int64")
+	// ErrPrecision is returned when a major-unit amount has more decimals
+	// than the currency's exponent allows (for example 19.955 EUR).
+	ErrPrecision = errors.New("fare: fractional minor units")
+	// ErrInvalidInput is returned for negative amounts, out-of-range rates,
+	// unknown modes and other invalid arguments.
+	ErrInvalidInput = errors.New("fare: invalid input")
 )
 
 // Currency is an uppercase three-letter code. Exponents describe the units
 // used by the ledger, which may differ from a payment processor's convention.
 type Currency string
 
+// Built-in currencies. Register others with RegisterCurrency.
 const (
+	// HUF is the Hungarian forint, ledgered in whole forints (exponent 0).
 	HUF Currency = "HUF"
+	// JPY is the Japanese yen (exponent 0).
 	JPY Currency = "JPY"
+	// KRW is the South Korean won (exponent 0).
 	KRW Currency = "KRW"
+	// EUR is the euro, ledgered in cents (exponent 2).
 	EUR Currency = "EUR"
+	// USD is the US dollar, ledgered in cents (exponent 2).
 	USD Currency = "USD"
+	// GBP is the pound sterling, ledgered in pence (exponent 2).
 	GBP Currency = "GBP"
+	// CHF is the Swiss franc, ledgered in centimes (exponent 2).
 	CHF Currency = "CHF"
+	// PLN is the Polish złoty, ledgered in grosze (exponent 2).
 	PLN Currency = "PLN"
+	// CZK is the Czech koruna (exponent 2).
 	CZK Currency = "CZK"
+	// RON is the Romanian leu, ledgered in bani (exponent 2).
 	RON Currency = "RON"
+	// AED is the UAE dirham, ledgered in fils (exponent 2).
 	AED Currency = "AED"
 )
 
